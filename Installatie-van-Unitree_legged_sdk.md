@@ -1,4 +1,7 @@
-Volgende stappen zijn uitgevoerd voor het opstellen van het project:
+De uitvoering van de standaard beschreven uitleg te (https://docs.trossenrobotics.com/unitree_go1_docs/getting_started/legged_sdk.html)
+heeft enkele beperkingen tot een uitvoerbare versie. Ten eerste zal een extra dependency moeten worden toegevoegd. Ten tweede zal de CMakeLists.txt file moeten worden aangepast.
+
+Volgende stappen zijn uitgevoerd voor het integreren van legged_sdk:
 1.	sudo apt-get install git
 2.	sudo apt update && sudo apt install build-essential g++ libglib2.0-dev cmake
 3.	git clone https://github.com/lcm-proj/lcm.git
