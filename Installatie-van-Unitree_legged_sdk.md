@@ -21,6 +21,7 @@ vervolgens kunnen wij een directory opstellen voor de Unitree_legged_sdk, zoals 
 2. sudo apt-get install libboost-all-dev
 3. git clone -b v3.8.0 https://github.com/unitreerobotics/unitree_legged_sdk.git
 3. cd unitree_legged_sdk
+
 pas de CMake file aan om een target_link_libraries verwijzing te hebben per executable voorbeeld:
 ```
 cmake_minimum_required(VERSION 2.8.3) 
@@ -64,7 +65,9 @@ add_executable(lcm_server examples/lcm_server.cpp)
 target_link_libraries(lcm_server ${EXTRA_LIBS}) 
 ```
 voer vervolgens het volgend commandos uit:
-4.	mkdir build
-cd build
-cmake ..
-make
+4. mkdir build
+5. cd build
+6. cmake ..
+7. make
+
+indien er geen foutmeldingen ontstaan zou het programma correct moeten zijn geïntegreerd.
