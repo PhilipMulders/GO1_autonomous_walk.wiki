@@ -14,7 +14,7 @@ Dit voorbeeld focust zich op get herkennen van objecten met behulp van Open_CV's
 
 Instelbare waardes zijn
 ``` 
-known_height = 0.3  # meters
+known_height = 0.3  # high of the measured object in meters
 focal_length = 900.0
 ```
 en
