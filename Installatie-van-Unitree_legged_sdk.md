@@ -66,8 +66,11 @@ target_link_libraries(lcm_server ${EXTRA_LIBS})
 ```
 voer vervolgens het volgend commandos uit:
 4. mkdir build
+
 5. cd build
+
 6. cmake ..
+
 7. make
 
 indien er geen foutmeldingen ontstaan zou het programma correct moeten zijn geïntegreerd.
