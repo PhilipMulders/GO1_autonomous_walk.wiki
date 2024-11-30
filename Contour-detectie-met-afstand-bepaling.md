@@ -6,10 +6,10 @@ Dependencies: [Open_CV](https://sourceforge.net/projects/opencvlibrary/files/) ,
 
 Wij spreken hier over de file [contour_n_distance](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/contour_n_distance)
 
-Dit voorbeeld focust zich op get herkennen van objecten met behulp van Open_CV's contour detectie. Eenmaal het contouren heeft herkend kan hij de afstand er toe berekenen. Uit eenvoud wordt enkel het dichtstbijzijnde object berekend en geannoteerd. Om het visueel draagbaarder te maken word er om de 4 frames gewerkt.
+Dit voorbeeld focust zich op het herkennen van objecten met behulp van Open_CV's contour detectie. Eenmaal het contouren heeft herkend kan hij de afstand er toe berekenen. Uit eenvoud wordt enkel het dichtstbijzijnde object berekend en geannoteerd, en slechts om de 4 frames om visuele belasting te verlagen.
 
 2 problemen kunnen worden bemerkt: 
-1. Het detecteren van afstand is eenvoudiger op de GO1 in deze voorbeelden omdat wij met 1 camera punt werken. De GO1 heeft 2 ter beschikking om een afstandsbepaling te doen op basis van de afwijking tussen de 2 cameras naar hetzelfde punt toe. Maar voor dit voorbeeld zal een vooraf bepaalde grootte moeten bestaan voor het object je wilt detecteren, als ook een vooraf gedefinieerde afstand waarop je verwacht het voorwerp te zien.
+1. De afstandsbepaling is primitief in dit voorbeeld. Slechts 1 camera bestaat waardoor de afstandsbepaling met vaste maten moet worden bepaald. De GO1 heeft zelf 2 camera's waarmee de afstand beter bepaalbaar. 
 2. Contour detectie verslechterd snel naarmate de lichtintensiteit afneemt. Met een meer dynamisch contrast in de Canny() methode kan dit in maten worden verbeterd.
 
 Instelbare waardes zijn
@@ -21,11 +21,10 @@ en
 
 `if cv2.contourArea(contour) > 200:`
 
-
 Commando in de directory:
 
   `python Contour_n_Dist.py`
 
 Door op Q te drukken sluit het python programma. 
 
-Al direct zal het programma contouren tekenen rond de dichtstbijzijnde objecten. 
+Al direct zal het programma contouren tekenen rond het dichtstbijzijnde object. 
