@@ -15,6 +15,7 @@ Volgende stappen zijn uitgevoerd voor het integreren van legged_sdk:
 11. cd ..
 12. cd lcm-python
 13. sudo python3 setup.py install
+
 vervolgens kunnen wij een directory opstellen voor de Unitree_legged_sdk, zoals beschreven in de trossenrobotics link:
 1. cd ~
 2. sudo apt-get install libboost-all-dev
