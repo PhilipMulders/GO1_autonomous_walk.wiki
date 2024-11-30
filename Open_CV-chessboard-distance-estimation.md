@@ -1,4 +1,6 @@
 Dit project bespreekt de files [cam_calib](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/cam_calib) en [pose_estim](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/pose_estim)
+Deze projecten zijn in C++
+
 ## Cam_calib
 cam_calib is een uitwerking van het [volgende project](https://docs.opencv.org/4.x/dc/d43/tutorial_camera_calibration_square_chess.html).
 Hiervoor werd een vierkant uitknipsel gebruikt voor van het voorbeeld's [bijbehorende afbeelding](https://github.com/opencv/opencv/blob/4.x/doc/pattern.png) .
