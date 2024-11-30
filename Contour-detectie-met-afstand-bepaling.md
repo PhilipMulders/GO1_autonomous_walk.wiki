@@ -25,6 +25,7 @@ en
 Commando in de directory:
 
   `python Contour_n_Dist.py`
-door op Q te drukken sluit het python programma. 
+
+Door op Q te drukken sluit het python programma. 
 
 Al direct zal het programma contouren tekenen rond de dichtstbijzijnde objecten. 
