@@ -14,12 +14,12 @@ Dit voorbeeld focust zich op get herkennen van objecten met behulp van Open_CV's
 
 Instelbare waardes zijn
 ``` 
-known_height = 0.3  # meters, adjust based on the object you're detecting
-focal_length = 900.0  # Approximation, adjust based on testing
+known_height = 0.3  # meters
+focal_length = 900.0
 ```
 en
 
-`if cv2.contourArea(contour) > 200:  # Filter out small contours to reduce noise`
+`if cv2.contourArea(contour) > 200:`
 
 
 Commando in de directory:
