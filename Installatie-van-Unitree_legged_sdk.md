@@ -1,4 +1,4 @@
-De uitvoering van de standaard beschreven uitleg te (https://docs.trossenrobotics.com/unitree_go1_docs/getting_started/legged_sdk.html)
+De uitvoering van de standaard beschreven uitleg te [Unitree tros documentatie](https://docs.trossenrobotics.com/unitree_go1_docs/getting_started/legged_sdk.html)
 heeft enkele beperkingen tot een uitvoerbare versie. Ten eerste zal een extra dependency moeten worden toegevoegd. Ten tweede zal de CMakeLists.txt file moeten worden aangepast.
 
 Volgende stappen zijn uitgevoerd voor het integreren van legged_sdk:
