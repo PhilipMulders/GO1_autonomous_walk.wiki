@@ -1,1 +1,1 @@
-Welcome to the GO1_autonomous_walk wiki!
+De paginas zijn opgesteld om verduidelijking te geven over elke individuele project folder. 
