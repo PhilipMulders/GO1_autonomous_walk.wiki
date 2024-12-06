@@ -8,7 +8,7 @@ Uitgewerkt om op Linux te draaien.
 
 ## Configuratie
 
-Open terhoogte van [frameMaker](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/frameMaker) een terminal.
+Open in [frameMaker](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/frameMaker) een terminal.
 Maak een virtual environment, en source hem:
 ``` 
 python3 -m venv venv
