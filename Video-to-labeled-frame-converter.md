@@ -1,4 +1,4 @@
-Met [frameMaker](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/frameMaker) kan je een video omzetten naar gelabelde frames, die vervolgens gebruikt kunnen worden voor het trainen van een AI model. De frames worden enkel op aanwezigheid gelabeld, er zijn geen polygon aanduidingen. De teruggegeven file is een csv.
+Met [frameMaker](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/frameMaker) kan je een video omzetten naar gelabelde frames, die vervolgens gebruikt kunnen worden voor het trainen van een object herkenningsmodel. De frames worden enkel op aanwezigheid gelabeld, er zijn geen polygon aanduidingen. De teruggegeven file is een csv.
 
 Uitgewerkt om op Linux te draaien.
 
