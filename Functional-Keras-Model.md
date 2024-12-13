@@ -11,6 +11,7 @@ Uitgewerkt om op Linux te draaien
 ## Configuratie 
 
 Open in [Functional Keras API Model](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/functional_Keras_API_Model) een terminal.
+
 Maak een virtual environment (doe dit slechts 1 maal).
 ``` 
 python -m venv venv
