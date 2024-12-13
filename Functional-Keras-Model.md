@@ -11,11 +11,15 @@ Uitgewerkt om op Linux te draaien
 ## Configuratie 
 
 Open in [Functional Keras API Model](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/functional_Keras_API_Model) een terminal.
-Maak een virtual environment, en source hem:
+Maak een virtual environment (doe dit slechts 1 maal).
 ``` 
 python -m venv venv
-source venv/bin/activate
 ``` 
+Source vervolgens de environment:
+```
+source venv/bin/activate
+```
+
 Plaats in de /data/ map de file "labels.txt" (die waren foutief csv). In de map /shrubs/ voegt u alle fotos van de betreffende dataset toe. 
 
 Start het project via de terminal met behulp van het volgend commando:
