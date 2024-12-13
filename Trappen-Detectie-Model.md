@@ -10,11 +10,15 @@ Uitgewerkt om op Linux te draaien
 ## Configuratie 
 
 Open in [Trappen Detectie Model](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/trappen_model_detection) een terminal.
-Maak een virtual environment, en source hem:
+
+Maak een virtual environment (doe dit slechts 1 maal).
 ``` 
 python -m venv venv
-source venv/bin/activate
 ``` 
+Source vervolgens de environment:
+```
+source venv/bin/activate
+```
 In de map data staan twee mappen, non_stairs en stairs. In de map non_stairs voegt u allemaal foto's toe dat geen trappen zijn. In de map stairs voegt u allemaal foto's toe die wel trappen zijn. Hoe meer foto's, hoe beter het model zich kan trainen.
 
 Start het project via de terminal met behulp van het volgend commando:
