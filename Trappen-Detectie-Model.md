@@ -19,6 +19,6 @@ In de map data staan twee mappen, non_stairs en stairs. In de map non_stairs voe
 
 Start het project via de terminal met behulp van het volgend commando:
 
-``` python3 stair_detection.py ```
+``` python Stair_Detection.py ```
 
 Het programma begint te runnen. Eerst worden alle foto's geanalyseerd waarna deze foto's worden gebruik om het model te trainen. Dan gaat het model zelf een test uitvoeren, hoe accuraat het nu eigenlijk is. Daarna wordt het model gebruikt om alle foto's door te nemen. Om te kijken welke trappen zijn en welke niet. Op het einde krijgt u te zien hoeveek foto's er fout zijn voorspelt door het model. 
