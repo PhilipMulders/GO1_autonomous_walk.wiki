@@ -27,4 +27,4 @@ Start het project via de terminal met behulp van het volgend commando:
 
 ``` python Shrub_Detection.py ```
 
-Het programma begint te runnen. Eerst worden alle foto's geanalyseerd waarna deze foto's worden gebruik om het model te trainen. Dan gaat het model zelf een test uitvoeren, hoe accuraat het nu eigenlijk is. Daarna wordt het model gebruikt om alle foto's door te nemen. Om te kijken welke struiken zijn en welke niet. Op het einde worden de foutief voorspelde afbeeldingen opgesomd en de eerste 10 er van worden weergegeven.
+Eerst worden alle foto's geanalyseerd waarna deze foto's worden gebruik om het model te trainen. Dan gaat het model zelf een test uitvoeren, hoe accuraat het nu eigenlijk is. Daarna wordt het model gebruikt om alle foto's door te nemen. Om te kijken welke struiken zijn en welke niet. Op het einde worden de foutief voorspelde afbeeldingen opgesomd en de eerste 10 er van worden weergegeven.
