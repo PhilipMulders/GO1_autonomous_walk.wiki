@@ -2,7 +2,7 @@ De paginas zijn opgesteld om verduidelijking te geven over elke individuele proj
 - [Contour detectie met afstand bepaling](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Contour-detectie-met-afstand-bepaling)
 - [Installatie van Unitree_legged_sdk](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Installatie-van-Unitree_legged_sdk)
 - [Open_CV chessboard distance estimation](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Open_CV-chessboard-distance-estimation)
-- [Keras API modellen](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Keras-modellen)
+- [Keras API modellen](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Keras-API-modellen)
 - [Squentieel Model, trap detectie](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Trappen-Detectie-Model)
 - [Video naar gelabelde frame converter](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Video-to-labeled-frame-converter)
 - [Functional Keras Model, struik detectie](https://github.com/PhilipMulders/GO1_autonomous_walk/wiki/Functional-Keras-Model)
