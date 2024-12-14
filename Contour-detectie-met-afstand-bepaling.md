@@ -6,9 +6,9 @@ Dependencies: [Open_CV](https://sourceforge.net/projects/opencvlibrary/files/) ,
 
 Wij spreken hier over de file [contour_n_distance](https://github.com/PhilipMulders/GO1_autonomous_walk/tree/master/contour_n_distance)
 
-Dit voorbeeld focust zich op het herkennen van objecten met behulp van Open_CV's contour detectie. Eenmaal het contouren heeft herkend kan hij de afstand er toe berekenen. Uit eenvoud wordt enkel het dichtstbijzijnde object berekend en geannoteerd, en slechts om de 4 frames om visuele belasting te verlagen.
+Dit voorbeeld focust zich op het herkennen van objecten met behulp van Open_CV's contour detectie. De contour vorming komt algemeen overeen met schepstel methodes gebruik in fotoshop. Je maakt een filter, verandert de afbeelding naar grijs, verhoogt het contrast, en beduid op scherpe veranderingen in zwart/wit om de contouren op te bazeren.
 
-De contour vorming komt algemeen overeen met schepstel methodes gebruik in fotoshop. Je maakt een filter, verandert de afbeelding naar grijs, verhoogt het contrast, en beduid op scherpe veranderingen in zwart/wit om de contouren op te bazeren.
+Eenmaal het contouren heeft herkend kan hij de afstand er toe berekenen. Uit eenvoud wordt enkel het dichtstbijzijnde object berekend en geannoteerd, en slechts om de 4 frames om visuele belasting te verlagen.
 
 2 problemen kunnen worden bemerkt: 
 1. De afstandsbepaling is primitief in dit voorbeeld. dit is een "Pin hole camera". Slechts 1 camera bestaat waardoor de afstandsbepaling met vaste maten moet worden bepaald. Dit werkt goed met een voorbeeld object, maar indien de objecten je probeert te detecteren van verschillende afmetingen zijn wordt deze methode al snel inefficiënt. Naar uitbreiding toe: de GO1 heeft zelf 2 fish-eye camera. Hiermee kan de afstand beter bepaalbaar zal zijn door de afwijking van de 2 camera's ten opzichten van het object kan worden gebruikt om een afstandsbepaling te doen.
