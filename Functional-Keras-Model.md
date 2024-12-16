@@ -126,3 +126,45 @@ Vervolgens wordt het model getrained in meerdere herhalingen (20) steeds met bat
     model.fit(datagen.flow(X_train, y_train, batch_size=32), epochs=20, validation_data=(X_test, y_test), callbacks=[early_stopping])
 ```
 
+
+#### voorspellen
+
+voor de functie `def predict_and_show(model, images, labels, image_names):` worden alle afbeeldingen geoordeeld wel of niet overeen te komen met de gelabelde waardes.
+
+Het grootte deel van de functie is bedoel voor visuele weergave (met een heatmap), indien de afbeelding fout werd voorspeld.
+
+#### gradient berekeningen
+
+Grad-CAM (Gradient-weighted Class Activation Mapping).
+
+`def grad_cam(model, img, class_index, layer_name="conv2d"):` focust zich op het homogeen maken en functioneel interpreteren van de data matrix bekomen uit de heatmap.
+
+Het model wordt opgesteld om dit te doen:
+```
+grad_model = Model(
+    inputs=model.input, 
+    outputs=[model.get_layer(layer_name).output, model.output]
+)
+```
+
+Dimensies worden met `img_tensor = np.expand_dims(img, axis=0) ` toegevoegd om de afbeelding te interpreteren.
+
+Vervolgens wordt er een tensorflow specifieke manier om gradienten te berekenen toe gepast
+
+```
+with tf.GradientTape() as tape:
+    inputs = tf.convert_to_tensor(img_tensor, dtype=tf.float32)
+    tape.watch(inputs)
+    conv_outputs, predictions = grad_model(inputs)
+    loss = predictions[:, class_index]  # Class-specific loss
+grads = tape.gradient(loss, conv_outputs)
+``` 
+
+Het gemiddelde moet er uit worden berekend:
+`pooled_grads = tf.reduce_mean(grads, axis=(0, 1, 2))`
+
+Dan moet een heatmap worden opgesteld, en halen we de batch dimensies er af (om direct te kunnen interpreteren).
+```
+
+
+
