@@ -32,7 +32,7 @@ Eerst worden alle foto's geanalyseerd waarna deze foto's worden gebruik om het m
 ## Code verduidelijking
 
 
-#### Imports
+### Imports
 ```
 import os
 import cv2
@@ -55,7 +55,7 @@ De eerste 4 zijn de standaard imports om Open_CV in python te gebruiken. De volg
 * ImageDataGenerator laat toe input ruimer te interpreteren (bijvoorbeeld het kantelen van een afbeelding met 35° waardoor hij anders niet herkend werd).
 
 
-#### Main
+### Main
 
 ```
 def main():
@@ -72,14 +72,14 @@ if __name__ == "__main__":
 ```
 De directory voor de afbeeldingen en labels wordt geladen. Vervolgens wordt een model opgesteld. We trainen het model. En tot slot een voorspelling waarbij de slechte resultaten worden getoond. (het laatste stuk is typisch gebruik van Python code.)
 
-#### Laden van afbeeldingen en labels
+### Laden van afbeeldingen en labels
  
 `def load_images_and_labels(image_dir, label_file):`
 
 Deze functie ontleed het csv bestand tot de dataset en zijn labels, steekt ze in een NumPy array, en returnt de arrays.
 De afbeeldingen worden hier ook ge-resized. De term "shrub" wordt gebruikt om te beoordelen of de afbeelding het object wel of niet bevat. Vervang mogelijk die term bij `label = 1 if label_str == "shrub" else 0` indien andere objecten uit het labels.csv bestand worden ingelezen.
 
-#### Het model bouwen
+### Het model bouwen
  
 `def build_model():`
 
@@ -97,7 +97,7 @@ De convoluties die er op volgen worden allemaal in het tensorobject "x" gestoken
 Ze worden stapsgewijs gebruik om een algoritmische structuur op te bouwen. Elke laag gebruikt hier de activerings functie "relu".
 Het aantal neuronen `Conv2D(32, (3, 3)` wordt stapsgewijs vergroot, 32 -> 64 -> 128 -> 256; hier met factor 2 verhoogd. De ruimtelijke inname daarentegen wordt stapsgewijs verlaagd `pool_size=(2, 2)`; hier met factor 2.
 
-#### Trainen van het model
+### Trainen van het model
 ```
 def train_model(images, labels):
     X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.2, random_state=42)
@@ -127,17 +127,17 @@ Vervolgens wordt het model getrained in meerdere herhalingen (20) steeds met bat
 ```
 
 
-#### voorspellen
+### Voorspellen
 
 voor de functie `def predict_and_show(model, images, labels, image_names):` worden alle afbeeldingen geoordeeld wel of niet overeen te komen met de gelabelde waardes.
 
 Het grootte deel van de functie is bedoel voor visuele weergave (met een heatmap), indien de afbeelding fout werd voorspeld.
 
-#### gradient berekeningen
+### Gradient berekeningen
 
 Grad-CAM (Gradient-weighted Class Activation Mapping).
 
-`def grad_cam(model, img, class_index, layer_name="conv2d"):` focust zich op het homogeen maken en functioneel interpreteren van de data matrix bekomen uit de heatmap.
+`def grad_cam(model, img, class_index, layer_name="conv2d"):` focust zich op het homogeen maken en functioneel interpreteren van de data matrix bekomen tot een Heatmap weergave.
 
 Het model wordt opgesteld om dit te doen:
 ```
@@ -165,6 +165,16 @@ Het gemiddelde moet er uit worden berekend:
 
 Dan moet een heatmap worden opgesteld, en halen we de batch dimensies er af (om direct te kunnen interpreteren).
 ```
+    conv_outputs = conv_outputs[0]  # Remove batch dimension
+    heatmap = np.mean(conv_outputs * pooled_grads.numpy(), axis=-1)
+```
 
+Ten laatste wordt de Heatmap als positief masker teruggeven:
+```
+    heatmap = np.maximum(heatmap, 0) # strict positive mask
+    heatmap /= np.max(heatmap)
+    return heatmap
+```
 
-
+De heatmap wordt gevisualiseerd met de functie `def visualize_grad_cam(model, img, class_index, layer_name="conv2d")`. 
+Het voornamelijke belang punt bij deze functie is dat opnieuw de visualisatie een vaste dimensie heeft van 128x128. Indien die zou verschillen hoort die hier aangepast te worden. 
