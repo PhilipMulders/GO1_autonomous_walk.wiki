@@ -77,9 +77,52 @@ De directory voor de afbeeldingen en labels wordt geladen. Vervolgens wordt een 
 `def load_images_and_labels(image_dir, label_file):`
 
 Deze functie ontleed het csv bestand tot de dataset en zijn labels, steekt ze in een NumPy array, en returnt de arrays.
-De afbeeldingen worden hier ook ge-resized. De term "shrub" wordt gebruikt om te beoordelen of de afbeelding het object wel of niet bevat. Vervang mogelijk die term indien andere objecten uit het labels.csv bestand worden ingelezen.
+De afbeeldingen worden hier ook ge-resized. De term "shrub" wordt gebruikt om te beoordelen of de afbeelding het object wel of niet bevat. Vervang mogelijk die term bij `label = 1 if label_str == "shrub" else 0` indien andere objecten uit het labels.csv bestand worden ingelezen.
 
+#### Het model bouwen
+ 
+`def build_model():`
 
+Met behulp van de Keras API gaan wij een model bouwen. De input is 128x128 met RGB. 
 
+De convoluties die er op volgen worden allemaal in het tensorobject "x" gestoken.
 
+```
+    # First convolutional block
+    x = Conv2D(32, (3, 3), activation='relu', padding='same')(inputs)
+    x = BatchNormalization()(x)
+    x = MaxPooling2D(pool_size=(2, 2))(x)
+```
+
+Ze worden stapsgewijs gebruik om een algoritmische structuur op te bouwen. Elke laag gebruikt hier de activerings functie "relu".
+Het aantal neuronen `Conv2D(32, (3, 3)` wordt stapsgewijs vergroot, 32 -> 64 -> 128 -> 256; hier met factor 2 verhoogd. De ruimtelijke inname daarentegen wordt stapsgewijs verlaagd `pool_size=(2, 2)`; hier met factor 2.
+
+#### Trainen van het model
+```
+def train_model(images, labels):
+    X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.2, random_state=42)
+```
+
+De waardes worden gesplitst in trainingswaardes en evaluatie (test) waardes.
+
+Om wisseling tussen de afbeeldingen te verhelpen worden meerdere parametes meegegeven om rekening te houden (kanteling, grootte verschillen, etc)
+```
+    datagen = ImageDataGenerator(
+        rotation_range=40,
+        width_shift_range=0.2,
+        height_shift_range=0.2,
+        shear_range=0.2,
+        zoom_range=0.3,
+        horizontal_flip=True,
+        vertical_flip=True, # new
+        fill_mode='nearest'
+    )
+    datagen.fit(X_train)
+```
+
+Vervolgens wordt het model getrained in meerdere herhalingen (20) steeds met batch grootte van 32 :
+
+```
+    model.fit(datagen.flow(X_train, y_train, batch_size=32), epochs=20, validation_data=(X_test, y_test), callbacks=[early_stopping])
+```
 
