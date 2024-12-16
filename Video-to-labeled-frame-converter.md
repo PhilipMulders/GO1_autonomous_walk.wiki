@@ -27,4 +27,7 @@ De video wordt om de 10 frames bekeken. De gebruiker zal worden gevraagd met "s"
 
 De frame wordt opgeslagen in /data/frames .
 
-Een csv wordt opgemaakt met naam en object labeling, opgeslagen in de /data/ folder.
+Een csv wordt opgemaakt met naam en object labeling, opgeslagen in de /data/ folder. Let op, met resize_to=(64, 64) wordt de afbeelding geresized naar 64x64 pixels. Ze horen te worden gecompresseerd om een lagere kern telling te hebben voor de input naar onze Tensorflow modellen. Onze toepassing beperkt zich tot 64x64 en 128x128.
+
+
+
