@@ -49,7 +49,7 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 ```
 
 De eerste 4 zijn de standaard imports om Open_CV in python te gebruiken. De volgende 3 zijn om Tensorflow en het Keras model selectief te kunnen aanpassen. De overige:
-* train_test_split dient om 1 dataset op te splitsen in een train en evaluatie set. Dit is uit eenvoud en niet essentieel. Met waarde 0.2 wordt 20% van de dataset gebruikt voor evaluatie, de overige 80% zal dienen voor het trainen. Meestal is dit 0.2 of 0.3 .
+* train_test_split dient om 1 dataset op te splitsen in een train en evaluatie set. In theorie is dit niet essentieel, maar we gebruiken het wel nog om de dataset te shuffle, en dit is wel een belangrijk deel om een model efficiënt te trainen. Met test_size=0.2 wordt 20% van de dataset gebruikt voor evaluatie, de overige 80% zal dienen voor het trainen. Meestal is dit 0.2 of 0.3 .
 * Adam wordt gebruikt voor Loss reductie. Het vermindert verlies tijdens de training loops.
 * EarlyStop om vroegtijdig de training te beëindigen. Nuttig indien het verschil tussen de training loops zeer laag is. Dit bespaart voor het onderzoek zeker 50% van de tijd.
 * ImageDataGenerator laat toe input ruimer te interpreteren (bijvoorbeeld het kantelen van een afbeelding met 35° waardoor hij anders niet herkend werd).
@@ -77,5 +77,9 @@ De directory voor de afbeeldingen en labels wordt geladen. Vervolgens wordt een 
 `def load_images_and_labels(image_dir, label_file):`
 
 Deze functie ontleed het csv bestand tot de dataset en zijn labels, steekt ze in een NumPy array, en returnt de arrays.
+De afbeeldingen worden hier ook ge-resized. De term "shrub" wordt gebruikt om te beoordelen of de afbeelding het object wel of niet bevat. Vervang mogelijk die term indien andere objecten uit het labels.csv bestand worden ingelezen.
+
+
+
 
 
